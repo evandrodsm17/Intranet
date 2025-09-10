@@ -1,0 +1,254 @@
+:root {
+    --cor-primaria: #de4557;
+    --cor-secundaria: #354266;
+    --cor-fundo: #f0f2f5;
+    --cor-texto: #222;
+    --cor-card: #ffffff;
+    --border-radius: 16px;
+    --gap: 20px;
+    --transition: 0.3s ease;
+    --font-base: 'Open Sans', sans-serif;
+    --shadow-light: rgba(255, 255, 255, 0.7);
+    --shadow-dark: rgba(0, 0, 0, 0.1);
+}
+
+span{
+    color: var(--cor-primaria);
+}
+ 
+* {
+    font-family: var(--font-base);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* ===========================
+   Cabeçalho
+=========================== */
+.header-img {
+    width: 100%;         /* largura total da viewport */
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;     /* sem borda arredondada para top full */
+    box-shadow: none;     /* opcional */
+    margin: 0;
+}
+
+/* ===========================
+   Layout da página
+=========================== */
+.page-wrap {
+    padding: 2rem 5%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ===========================
+   Títulos de seções
+=========================== */
+.section-title {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--cor-texto);
+    margin-bottom: 1rem;
+    --line-color: var(--cor-primaria);
+}
+
+.section-title::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 32px;
+    background-color: var(--line-color);
+    border-radius: 4px;
+    margin-right: 12px;
+}
+
+/* ===========================
+   Botões
+=========================== */
+.button {
+    background-color: var(--cor-primaria);
+    color: #fff;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all var(--transition);
+    box-shadow: 4px 4px 12px var(--shadow-dark), -4px -4px 12px var(--shadow-light);
+}
+
+.button:hover {
+    background-color: var(--cor-secundaria);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 6px 6px 16px var(--shadow-dark), -6px -6px 16px var(--shadow-light);
+}
+
+/* ===========================
+   Seções de conteúdo
+=========================== */
+.section {
+    width: 100%;
+    padding: 1.5rem;
+    background-color: var(--cor-card);
+    border-radius: var(--border-radius);
+    box-shadow: 6px 6px 16px var(--shadow-dark), -6px -6px 16px var(--shadow-light);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.section:hover {
+    transform: translateY(-3px);
+    box-shadow: 8px 8px 20px var(--shadow-dark), -8px -8px 20px var(--shadow-light);
+}
+
+.section-content {
+    margin-top: 0.5rem;
+    line-height: 1.6;
+}
+
+.section img{
+    max-width: 100%;
+}
+
+/* ===========================
+   FAQ
+=========================== */
+/* Container do FAQ */
+.faq {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: 'Open Sans', sans-serif;
+    background-color: #fff;
+}
+
+/* Título do FAQ */
+.faq-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+    margin-bottom: 12px;
+}
+
+/* Cada pergunta */
+.faq details {
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Pergunta (summary) */
+.faq summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: #333;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+/* Hover na pergunta */
+.faq summary:hover {
+    color: var(--cor-primaria);
+}
+
+/* Esconde o marcador padrão do summary */
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Ícone de seta */
+.faq .chev {
+    transition: transform 0.3s ease;
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* Rotaciona a seta ao abrir */
+.faq details[open] .chev {
+    transform: rotate(180deg);
+}
+
+/* Resposta */
+.faq .answer {
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    color: #444;
+    line-height: 1.5;
+    border-left: 2px solid var(--cor-primaria);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .faq {
+        gap: 8px;
+    }
+
+    .faq-title {
+        font-size: 1.1rem;
+    }
+
+    .faq .answer {
+        font-size: 0.95rem;
+    }
+}
+/* ===========================
+   Responsividade
+=========================== */
+@media (max-width: 1024px) {
+    .header-img {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-img {
+        height: 200px;
+    }
+    
+    .section-title {
+        font-size: 1.3rem;
+    }
+
+    .faq-title {
+        font-size: 1.1rem;
+    }
+
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  /* Mantém proporção 16:9 */
+  padding-top: 56.25%;
+  overflow: hidden;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+    

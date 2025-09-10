@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="box-template.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="aniversariantes-container">
+  <h2><a href="/intranet/aniversariantes/" style="text-decoration: none; color: #fff;">ANIVERSARIANTES - SETEMBRO</a></h2>
+  <div id="app"></div>
+  <hr>
+  <span class="ver-mais"><a href="/aniversariantes/" style="text-decoration: none; color: #fff;">Ver Mais</a></span>
+</div>
+<script src="https://unpkg.com/mustache@latest/mustache.min.js"></script>
+<script>
+    const template = `
+      <div class="lista-aniversariantes">
+        {{#aniversariantes}}
+          <div class="badge">
+            <div class="dia">{{dia}}</div>
+            <div class="info">
+              <div class="nome">{{nome}}</div>
+              <div class="local">{{cargo}}</div>
+            </div>
+          </div>
+        {{/aniversariantes}}
+        {{^aniversariantes}}
+          <div class="badge">
+            <div class="info"><div class="nome">SEM ANIVERSARIANTES AGORA.</div></div>
+          </div>
+        {{/aniversariantes}}
+      </div>
+    `;
+
+    // Simulação de dados
+    const data = {
+      aniversariantes: [
+        { dia: "09", nome: "", cargo: "Analista de Sistemas" },
+        { dia: "12", nome: "LUIS GUILHERME CARVALHO", cargo: "Técnico de Sistemas Nivel III" },
+        { dia: "09", nome: "EVANDRO DOS SANTOS MOTA", cargo: "Analista de Sistemas" },
+        { dia: "12", nome: "LUIS GUILHERME CARVALHO", cargo: "Técnico de Sistemas Nivel III" },
+        { dia: "09", nome: "EVANDRO DOS SANTOS MOTA", cargo: "Analista de Sistemas" },
+        { dia: "12", nome: "LUIS GUILHERME CARVALHO", cargo: "Técnico de Sistemas Nivel III" },
+        { dia: "09", nome: "EVANDRO DOS SANTOS MOTA", cargo: "Analista de Sistemas" },
+        { dia: "12", nome: "LUIS GUILHERME CARVALHO", cargo: "Técnico de Sistemas Nivel III" },
+        { dia: "09", nome: "EVANDRO DOS SANTOS MOTA", cargo: "Analista de Sistemas" },
+        { dia: "12", nome: "LUIS GUILHERME CARVALHO", cargo: "Técnico de Sistemas Nivel III" },
+        { dia: "09", nome: "EVANDRO DOS SANTOS MOTA", cargo: "Analista de Sistemas" },
+        { dia: "12", nome: "LUIS GUILHERME CARVALHO", cargo: "Técnico de Sistemas Nivel III" },
+        { dia: "09", nome: "EVANDRO DOS SANTOS MOTA", cargo: "Analista de Sistemas" },
+        { dia: "12", nome: "LUIS GUILHERME CARVALHO", cargo: "Técnico de Sistemas Nivel III" }
+      ]
+      // Se você colocar aniversariantes: [] → vai mostrar o "SEM ANIVERSARIANTES"
+    };
+
+    // Renderiza o HTML
+    document.getElementById("app").innerHTML = Mustache.render(template, data);
+  </script>
+</body>
+</html>

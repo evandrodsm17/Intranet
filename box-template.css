@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+.badge {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    padding: 1em;
+    gap: 10px;
+    min-height: 80px;
+    height: 80px;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInUp 0.5s forwards;
+    overflow: hidden;
+}
+
+.badge .dia {
+    color: #fff;
+    border-radius: 50%;
+    width: 2.5em;
+    height: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    background-color: #354266;
+}
+
+.badge .info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+}
+
+.badge .nome {
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 0.9em;
+    line-height: 1.2;
+}
+
+.badge .local {
+    font-size: 1em;
+    color: #555;
+    line-height: 1.2;
+}
+
+.ver-mais {
+    text-decoration: underline;
+    cursor: pointer;
+    color: #fff;
+    left: 0;
+}
+
+.aniversariantes-container {
+    border-radius: 12px;
+    padding: 20px;
+    color: white;
+    font-family: 'Open Sans', Arial, sans-serif;
+    max-width: 430px;
+    min-height: 300px;
+}
+
+.aniversariantes-container h2 {
+    font-size: 1.3em;
+    font-weight: 500;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 10px;
+    text-align: center;
+    font-weight:600;
+}
+
+.lista-aniversariantes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    min-height: 280px;
+    overflow-y: scroll;
+    padding-right: 5px;
+}
+
+.lista-aniversariantes::-webkit-scrollbar {
+    width: 6px;
+}
+
+.lista-aniversariantes::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+
+.skeleton-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    border-radius: 10px;
+    background-color: #e0e0e0;
+    overflow: hidden;
+    position: relative;
+}
+
+.skeleton-badge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150px;
+    height: 100%;
+    width: 150px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: loading 1.2s infinite;
+}
+
+@keyframes loading {
+    0% {
+        left: -150px;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======= x === INICIO DO MEDIA QUERY === x ========= */
+
+/* === x === Tablet === x === */
+
+
+/* === x === Smartphone === x === */
+
+@media(max-width: 650px) {
+    .aniversariantes-container {
+        max-width: 320px;
+        padding: 20px;
+    }
+
+    .aniversariantes-container h2 {
+        font-size: 18px;
+        font-weight: bold;
+    }
+}
+
+/* ======= x === FIM DO MEDIA QUERY === x ========= */

@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Open Sans', Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    margin: 0;
+    padding: 1rem;
+    /*background:${corPrimaria};*/
+    color: #fff;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    width: 100%;
+}
+
+.start-btn {
+    padding: 20px 30px;
+    font-size: 20px;
+    /*background-color: ${corPrimaria};*/
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#start-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.no-content {
+    text-align: center;
+}
+
+.no-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    /*color: {{cor}};*/
+}
+
+.no-content p {
+    font-size: 1rem;
+    color: #bbb;
+}
+
+.video-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.tv-frame {
+    position: absolute;
+    border: 16px solid #000000;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.tv-brand {
+    display: flex;
+    flex-direction: column;
+    /* logo acima do texto */
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 40px;
+    right: 60px;
+    font-size: 24px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.tv-brand img {
+    max-height: 80px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.tv-brand span {
+    display: block;
+    text-align: center;
+}
+
+.video-wrapper {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    background: transparent;
+}
+
+.media-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+.media-inner iframe,
+.media-inner video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: block;
+    background: #000;
+}
+
+.media-inner video {
+    object-fit: cover;
+}
+
+.frame-controls {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    pointer-events: none;
+    z-index: 15;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background-color: #000000;
+    height: 80px;
+    align-items: center;
+}
+
+.frame-controls.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.frame-controls button {
+    padding: 12px 20px;
+    font-size: 12px;
+    border: none;
+    border-radius: 20px;
+    /*background-color: ${corPrimaria};*/
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.frame-controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.5);
+}
+
+.btn-power {
+    background: #e53935;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.btn-power i {
+    font-size: 28px;
+}
+
+.btn-prev i,
+.btn-next i {
+    font-size: 24px;
+}
+
+.rotate-hint {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    gap: 8px;
+}
+
+.rotate-hint.visible {
+    display: flex;
+}
+
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+}
+
+.loading-spinner {
+    border: 6px solid #f3f3f3;
+    /*border-top: 6px solid ${corPrimaria};*/
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media(max-width:420px) {
+    .tv-brand {
+        font-size: 14px;
+    }
+
+    .frame-controls button {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+}

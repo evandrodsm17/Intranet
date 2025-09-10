@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+.divisor {
+    width: fit-content;
+    width: 100%;
+}
+
+.container-principal {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 20px;
+    padding: 40px;
+}
+
+.conteudo-esquerda {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 100%;
+}
+
+.conteudo-direita {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 100%;
+    border-radius: 8px;
+    height: 100%;
+}
+
+.conteudo-inferior {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 20px;
+    max-width: 100%;
+}
+
+.navbar {
+    width: 100vw;
+    height: 500px;
+    position: relative;
+}
+
+/******* INÍCIO DO MEDIA QUERY  **************************************************/
+
+/* ======= x ========= TABLET ======== x ====== */
+
+@media (max-width: 975px) {
+
+    .container-principal {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .conteudo-esquerda {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 100%;
+        align-items: center;
+    }
+
+    .conteudo-esquerda .divisor {
+        align-self: flex-start;
+    }
+
+
+    .conteudo-direita {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 100%;
+        align-items: center;
+    }
+
+    .conteudo-inferior {
+        display: flex;
+        gap: 20px;
+        max-width: 100%;
+    }
+}
+
+/* ======== x ======= SMARTPHONE ======= x ======= */
+
+@media (max-width: 600px) {
+
+    .divisor {
+        width: fit-content;
+        max-width: 400px;
+        align-self: start;
+    }
+
+    .container-principal {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .conteudo-esquerda {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 320px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .conteudo-direita {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 320px;
+        border-radius: 8px;
+        height: 75%;
+    }
+
+    .conteudo-inferior {
+        grid-column: 1 / -1;
+        display: grid;
+        gap: 20px;
+        max-width: 100%;
+    }
+
+}
+
+/******* FIM DO MEDIA QUERY  ****************************************************/

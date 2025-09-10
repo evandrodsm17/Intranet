@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://labcmi-dev.sydle.one/api/1/main/_ecm/_defaultFile/www/sydle-ui/cards.css/">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+    <script src="https://unpkg.com/mustache@latest/mustache.min.js"></script>
+    <script>
+        const template = `
+      <div class="card-container">
+        {{#postagens}}
+            <a href="/publicacao/{{_id}}" title="{{tagDeUnidade.name}}">
+            <div class="card">
+                <div class="skeleton"></div>
+                <img src="{{linkImagemDestaque}}" alt="{{titulo}}" 
+                    onload="this.classList.add('loaded'); this.previousElementSibling.style.display='none';">
+                <div class="card-text">{{titulo}}</div>
+            </div>
+            </a>
+        {{/postagens}}
+        </div>
+    `;
+
+        // Simulação de dados
+        const data = {
+            postagens: [
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "EVANDRO DOS SANTOS MOTA"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "LUIS GUILHERME CARVALHO"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "EVANDRO DOS SANTOS MOTA"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "LUIS GUILHERME CARVALHO"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "EVANDRO DOS SANTOS MOTA"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "LUIS GUILHERME CARVALHO"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "EVANDRO DOS SANTOS MOTA"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "LUIS GUILHERME CARVALHO"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "EVANDRO DOS SANTOS MOTA"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "LUIS GUILHERME CARVALHO"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "EVANDRO DOS SANTOS MOTA"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "LUIS GUILHERME CARVALHO"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "EVANDRO DOS SANTOS MOTA"},
+                { linkImagemDestaque: "https://thispersondoesnotexist.com/", titulo: "LUIS GUILHERME CARVALHO"}
+            ]
+            // Se você colocar aniversariantes: [] → vai mostrar o "SEM ANIVERSARIANTES"
+        };
+
+        // Renderiza o HTML
+        document.getElementById("app").innerHTML = Mustache.render(template, data);
+    </script>
+</body>
+
+</html>

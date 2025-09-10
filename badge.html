@@ -1,0 +1,154 @@
+let usuario = _user;
+let datas = intranet.contentMethods.getAniversariantes({ "usuario": usuario });
+let identidade = intranet.identidadeVisual.getConteudo({"usuario": usuario}).identidade;
+let corPrimaria = "#354266";
+let corSecundaria = "#2c3554";
+
+if(identidade){
+  corPrimaria = identidade.corPrimaria;
+  corSecundaria = identidade.corSecundaria;
+}
+
+// Template principal
+let conteudo = `
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+.aniversariantes-container {
+  background-color: {{cor}};
+  border-radius: 12px;
+  padding: 20px;
+  color: white;
+  font-family: 'Open Sans', Arial, sans-serif;
+  max-width: 100%;
+  min-height: 300px;
+}
+
+.aniversariantes-container h2 {
+  font-size: 1.3em;
+  font-weight: 500;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+  padding-bottom: 5px;
+}
+
+.lista-aniversariantes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Scrollbar custom */
+.lista-aniversariantes::-webkit-scrollbar { width: 6px; }
+.lista-aniversariantes::-webkit-scrollbar-thumb { background-color: rgba(0,0,0,0.2); border-radius: 3px; }
+
+/* Badge */
+.badge {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 10px;
+  padding: 1em;
+  gap: 10px;
+  min-height: 60px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.5s forwards;
+}
+
+/* Skeleton para carregamento */
+.skeleton-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  border-radius: 10px;
+  background-color: #e0e0e0;
+  overflow: hidden;
+  position: relative;
+}
+.skeleton-badge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150px;
+  height: 100%;
+  width: 150px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: loading 1.2s infinite;
+}
+
+@keyframes loading {
+  0% { left: -150px; }
+  100% { left: 100%; }
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.badge .dia {
+  background-color: {{cor2}};
+  color: white;
+  border-radius: 50%;
+  width: 2.5em;
+  height: 2.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.badge .info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+}
+
+.badge .nome { font-weight: 600; color: #1a1a1a; font-size: 0.9em; line-height: 1.2; }
+.badge .local { font-size: 0.8em; color: #555; line-height: 1.2; }
+
+.ver-mais { text-decoration: underline; cursor: pointer; }
+
+@media(max-width: 650px){
+  .aniversariantes-container { max-width: 320px; padding: 20px; }
+  .aniversariantes-container h2 { font-size: 18px; font-weight: bold; }
+}
+</style>
+
+<div class="aniversariantes-container">
+  <h2><a href="/intranet/aniversariantes/" style="text-decoration: none; color: #fff;">ANIVERSARIANTES - {{mes}}</a></h2>
+  <div class="lista-aniversariantes">
+    {{#aniversariantes}}
+      <div class="badge">
+        <div class="dia">{{dia}}</div>
+        <div class="info">
+          <div class="nome">{{nome}}</div>
+          <div class="local">{{cargo}}</div>
+        </div>
+      </div>
+    {{/aniversariantes}}
+    {{^aniversariantes}}
+      <div class="badge">
+        <div class="info"><div class="nome">SEM ANIVERSARIANTES AGORA.</div></div>
+      </div>
+    {{/aniversariantes}}
+  </div>
+  <hr>
+  <span class="ver-mais"><a href="/intranet/aniversariantes/" style="text-decoration: none; color: #fff;">Ver Mais</a></span>
+</div>
+`;
+
+return {
+  template: conteudo,
+  view: {
+    aniversariantes: datas.aniversariantes,
+    mes: datas.mes,
+    cor: corPrimaria,
+    cor2: corSecundaria
+  }
+};
